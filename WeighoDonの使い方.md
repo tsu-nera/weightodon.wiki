@@ -36,18 +36,18 @@ WeightoDonとスマート体重計を連携させることで、その入力作�
 - iOS Health(iPhone ヘルスケア)
 
 ### 連携方法
-
-1. IFTTTにログインします
-- https://ifttt.com
-
-2. メニューから New Appletを選択します。
-3. thisを選択し、検索窓から `withing` を入力し、withingsを選択します。
-
-![withings](https://gyazo.com/489ab46af09542e05d43ede6eec7871f)
-
-4. Body Scale - New measurement を選択します。
-5. 
-
+- IFTTTにログインします
+  - https://ifttt.com
+- メニューから New Appletを選択します。
+- thisを選択し、検索窓から `withing` を入力し、withingsを選択します。
+- `Body Scale - New measurement` を選択します。
+- thatを選択し、検索窓から `Webhooks`を入力し、Webhooksを選択します。
+- `Make a web request` を選択します。
+- 以下を入力し、Create actionを選択します。 
+  - URL: 
+  - Method:
+  - Content Type:
+  - Body:
 
 ## スマートスピーカーと連携しよう
 スマートスピーカーからの音声入力をサポートします。

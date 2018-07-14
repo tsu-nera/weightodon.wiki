@@ -9,6 +9,10 @@ WeigtoDonは、体重を記録することができるWebサービスです。
 - スマート体重計連携
 - スマートスピーカー連携
 
+## アクセストークンの取得方法
+Webサービスと、スマート体重計やスマートスピーカーを連携させるには、Webサービスが発行するアクセストークンが必要です。
+アクセストークンは、ダッシュポードのメニューから、`トークン発行` を選択することで取得できます。
+
 ## Mastodonと連携しよう
 Twitterのクローンであるマストドンと連携できます。
 ソーシャルメディアに自分の体重を晒すのに抵抗がある人は安心してください。
@@ -36,6 +40,8 @@ WeightoDonとスマート体重計を連携させることで、その入力作�
 - iOS Health(iPhone ヘルスケア)
 
 ### 連携方法
+ここでは，Nokia(withings)との連携方法を説明します。他のサービスは適宜読み替えてください。
+
 - IFTTTにログインします
   - https://ifttt.com
 - メニューから New Appletを選択します。
@@ -44,10 +50,14 @@ WeightoDonとスマート体重計を連携させることで、その入力作�
 - thatを選択し、検索窓から `Webhooks`を入力し、Webhooksを選択します。
 - `Make a web request` を選択します。
 - 以下を入力し、Create actionを選択します。 
-  - URL: 
-  - Method:
-  - Content Type:
-  - Body:
+  - URL: https://weightodon.herokuapp.com/remotes?token=[Webサービスで発行したトークン]
+  - Method: POST
+  - Content Type: application/json
+  - Body: {"weight":{{WeightKg}}}
+
+以上で、設定は完了です。さあ、体重計に乗って、体重が投稿されるか確かめてみましょう。
+
+（体重がWebサービスに投稿されるのには、時間がかかるようです。1時間ほど待ちましょう）
 
 ## スマートスピーカーと連携しよう
 スマートスピーカーからの音声入力をサポートします。

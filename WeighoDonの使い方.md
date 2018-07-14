@@ -64,3 +64,28 @@ WeightoDonとスマート体重計を連携させることで、その入力作�
 お風呂あがりやワークアウトのあとなど、スマホを直接操作できないときも大丈夫。
 スマートスピーカーに話しかけるだけで体重記録ができます。
 
+以下のサービスと連携できます。
+- Google Home
+- Amazon Alexa
+
+### 連携方法
+ここでは，Google Homeとの連携方法を説明します。他のサービスは適宜読み替えてください。
+
+- IFTTTにログインします
+  - https://ifttt.com
+- メニューから New Appletを選択します。
+- thisを選択し、検索窓から `Google Assistant` を入力し、Google Assistantを選択します。
+- `Say a phrase with a number` を選択します。
+- 以下を入力し、`Create trigger` を選択します。
+  - What do you want to say?: 今日の体重は # kg
+  - Wtat do you want the Assistant to say in respose?: 体重を記録しました
+  - Language: Japanese
+- thatを選択し、検索窓から `Webhooks`を入力し、Webhooksを選択します。
+- `Make a web request` を選択します。
+- 以下を入力し、Create actionを選択します。 
+  - URL: https://weightodon.herokuapp.com/remotes?token=[Webサービスで発行したトークン]
+  - Method: POST
+  - Content Type: application/json
+  - Body: {"weight":{{NumberField}}}
+
+以上で、設定は完了です。さあ、Google Homeに `Ok Google, 今日の体重はxxkg`と話しかけてみましょう。

@@ -43,7 +43,7 @@ WeightoDonとスマート体重計を連携させることで、その入力作�
 2. メニューから New Appletを選択します。
 3. thisを選択し、検索窓から `withing` を入力し、withingsを選択します。
 
-![](https://gyazo.com/489ab46af09542e05d43ede6eec7871f)
+![withings](https://gyazo.com/489ab46af09542e05d43ede6eec7871f)
 
 4. Body Scale - New measurement を選択します。
 5. 
